@@ -12,3 +12,8 @@ export function parseCsv(text:string):Row[]{
 }
 export const sum=(rows:Row[],key:CountKey='total')=>rows.reduce((s,r)=>s+r[key],0);
 export const bagRows=(rows:Row[])=>rows.filter(r=>r.entity==='COOPTRAISS'&&r.period>=START&&r.period<=END);
+
+export const COOTRADECUN_BAG=10000;
+export const COOTRADECUN_START='2026-11', COOTRADECUN_END='2027-11';
+// The source reports monthly totals; date-level allocation is unavailable.
+export const cootradecunRows=(rows:Row[])=>rows.filter(r=>r.entity.trim().toUpperCase()==='COOTRADECUN'&&r.period>=COOTRADECUN_START&&r.period<=COOTRADECUN_END);
